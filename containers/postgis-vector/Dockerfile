@@ -1,8 +1,11 @@
-FROM postgis/postgis:15-3.4
+FROM postgres:15
 
-# Install pgvector extension
+# Install PostGIS and pgvector extensions
 RUN apt-get update \
-    && apt-get install -y postgresql-15-pgvector \
+    && apt-get install -y --no-install-recommends \
+        postgresql-15-postgis-3 \
+        postgresql-15-postgis-3-scripts \
+        postgresql-15-pgvector \
     && rm -rf /var/lib/apt/lists/*
 
 # Create initialization script to enable extensions
